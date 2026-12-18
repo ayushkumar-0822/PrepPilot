@@ -1,0 +1,25 @@
+flowchart TB
+    U([Student in web browser]) --> APP
+    subgraph P["Presentation layer - Streamlit"]
+        APP["app.py<br/>login, sidebar navigation, session state"]
+        VIEWS["views/<br/>Dashboard · Study Planner · Subjects & Syllabus · Mock Exams · Question Bank<br/>Performance Analytics · Revision Centre · Study Timer · Study Materials · Settings"]
+        APP --> VIEWS
+    end
+    subgraph S["Service layer - business logic (services/)"]
+        AUTH["authentication<br/>PBKDF2 hashing"]
+        SCH["scheduler<br/>timetable generation"]
+        ADA["adaptive_engine<br/>priority scores"]
+        EXM["exam_engine<br/>tests and scoring"]
+        REP["report_generator<br/>ReportLab PDF"]
+        OTH["subject · question · study · revision<br/>material · analytics services"]
+    end
+    VIEWS --> S
+    SCH <--> ADA
+    EXM -- after every test --> ADA
+    subgraph D["Data layer"]
+        DBM["database/db_manager.py<br/>parameterized SQL, foreign keys ON"]
+        DB[("SQLite<br/>data/preppilot.db")]
+        FS[["uploads/ folder<br/>PDF files (PyMuPDF extraction)"]]
+    end
+    S --> DBM --> DB
+    OTH --> FS

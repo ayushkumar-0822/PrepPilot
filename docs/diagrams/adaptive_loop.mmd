@@ -1,0 +1,10 @@
+flowchart TB
+    A[Student submits mock test] --> B[1. Save results<br/>score, accuracy, answers]
+    B --> C[2. Update chapter accuracy<br/>last 20 answers per chapter]
+    C --> D[3. Identify weak chapters<br/>accuracy below 60%]
+    D --> E["4. Recalculate priority scores<br/>0.30 x Urgency + 0.35 x Weakness<br/>+ 0.20 x Remaining + 0.15 x Difficulty"]
+    E --> F[5. Generate proposed timetable<br/>status = proposed]
+    F --> G[6. Compare next 7 days:<br/>current vs proposed minutes per chapter]
+    G --> H{Student decides}
+    H -- Accept --> I[Future pending sessions replaced<br/>completed and missed history kept]
+    H -- Keep current --> J[Proposal discarded]

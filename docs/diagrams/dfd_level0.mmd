@@ -1,0 +1,11 @@
+flowchart LR
+    ST[/Student/]
+    SYS((0<br/>PrepPilot<br/>System))
+    ST -- registration and login details --> SYS
+    ST -- subjects, chapters, exam dates, availability --> SYS
+    ST -- test answers, flashcard ratings, study time --> SYS
+    ST -- PDF study material, notes --> SYS
+    SYS -- timetable and revised timetable --> ST
+    SYS -- results, explanations, PDF report --> ST
+    SYS -- analytics charts and recommendations --> ST
+    SYS -- extracted text, search results, summary --> ST

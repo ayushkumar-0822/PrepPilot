@@ -1,0 +1,9 @@
+# Works with Python 3.9 and newer (Python 3.11+ recommended).
+streamlit>=1.50
+pandas>=2.0
+plotly>=5.20
+pymupdf>=1.24.3
+# ReportLab 5 needs Python 3.10+ but does not say so to pip, so older Pythons get 4.4
+reportlab>=4.0,<4.5 ; python_version < "3.10"
+reportlab>=4.0 ; python_version >= "3.10"
+pytest>=8.0

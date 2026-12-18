@@ -1,0 +1,109 @@
+erDiagram
+    users ||--|| user_settings : has
+    users ||--o{ subjects : owns
+    subjects ||--o{ chapters : contains
+    users ||--o{ questions : owns
+    users ||--o{ mock_tests : takes
+    mock_tests ||--|{ mock_test_answers : records
+    questions |o--o{ mock_test_answers : "asked as"
+    users ||--o{ study_schedules : plans
+    subjects ||--o{ study_schedules : "scheduled for"
+    chapters |o--o{ study_schedules : "scheduled for"
+    users ||--o{ study_sessions : logs
+    subjects |o--o{ study_sessions : "studied"
+    users ||--o{ revision_items : collects
+    questions ||--o{ revision_items : "refers to"
+    users ||--o{ flashcards : reviews
+    questions |o--o{ flashcards : "made from"
+    users ||--o{ study_materials : uploads
+    subjects |o--o{ study_materials : "belongs to"
+
+    users { int id PK
+        text full_name
+        text email UK
+        text password_hash
+        text salt
+        text course
+        int semester }
+    user_settings { int user_id PK,FK
+        real daily_hours
+        text preferred_time
+        int session_minutes
+        int break_minutes
+        text rest_days
+        text day_overrides }
+    subjects { int id PK
+        int user_id FK
+        text name
+        text exam_date
+        int total_marks
+        text priority
+        text difficulty
+        int target_marks }
+    chapters { int id PK
+        int subject_id FK
+        text name
+        real est_hours
+        int difficulty
+        real completion_pct
+        text revision_status
+        real mock_accuracy }
+    questions { int id PK
+        int user_id FK
+        text subject
+        text chapter
+        text question_text
+        text correct_option
+        text difficulty
+        real marks }
+    mock_tests { int id PK
+        int user_id FK
+        text test_type
+        text deadline
+        text status
+        real marks_obtained
+        real percentage
+        real accuracy }
+    mock_test_answers { int id PK
+        int mock_test_id FK
+        int question_id FK
+        int q_order
+        text selected_option
+        int marked_review
+        int is_correct
+        real marks_awarded }
+    study_schedules { int id PK
+        int user_id FK
+        int subject_id FK
+        int chapter_id FK
+        text session_date
+        text start_time
+        int duration_min
+        text session_type
+        text status
+        real priority_score }
+    study_sessions { int id PK
+        int user_id FK
+        int subject_id FK
+        text session_date
+        real duration_min
+        text source }
+    revision_items { int id PK
+        int user_id FK
+        int question_id FK
+        text item_type
+        int resolved }
+    flashcards { int id PK
+        int user_id FK
+        int question_id FK
+        text front
+        text back
+        int interval_days
+        text due_date }
+    study_materials { int id PK
+        int user_id FK
+        int subject_id FK
+        int chapter_id FK
+        text stored_path
+        text extracted_text
+        text notes }
